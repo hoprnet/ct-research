@@ -47,7 +47,7 @@ typecheck = [
 
 [tool.black]
 line-length = 100
-target-version = ['py314']
+target-version = ['py315']
 include = '\.pyi?$'
 
 [tool.ruff]
@@ -73,7 +73,7 @@ log_cli_date_format = "%Y-%m-%d %H:%M:%S"
 
 [tool.mypy]
 # Python version
-python_version = "3.14"
+python_version = "3.15"
 
 # Follow imports
 follow_imports = "normal"
