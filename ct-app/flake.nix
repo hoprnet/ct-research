@@ -25,23 +25,23 @@
       let
         pkgs = import nixpkgs { inherit system; };
         pkgsPinact = import nixpkgs-pinact { inherit system; };
-        uvVersion = "0.11.25";
+        uvVersion = "0.13.6";
         uvAssets = {
           aarch64-darwin = {
             asset = "uv-aarch64-apple-darwin.tar.gz";
-            hash = "sha256-YHrKKV2h9msGBt7/JLihVL1z7Lh8PQ0e2obHoyPw9zU=";
+            hash = "sha256-k12grGhysJcCWz91/lnNuR2ckySq8hlYEcsrXxyrK4Q=";
           };
           x86_64-darwin = {
             asset = "uv-x86_64-apple-darwin.tar.gz";
-            hash = "sha256-8wasGmE8FverjODNqg20v+8n3FInDWfry+VWxoQyD60=";
+            hash = "sha256-kAc6FFl2tZLi1oAhibxwtAFvCz+vx+fJwHWkFsjGKoI=";
           };
           aarch64-linux = {
             asset = "uv-aarch64-unknown-linux-gnu.tar.gz";
-            hash = "sha256-CdHUtB7rPv7IkmZjgEl6KHFXf5wgkrxWYb4VAOjzjKI=";
+            hash = "sha256-OXWpZ1ZXHKY9zNYN5cPjvimMN+GPAYfg7toui++yxlE=";
           };
           x86_64-linux = {
             asset = "uv-x86_64-unknown-linux-gnu.tar.gz";
-            hash = "sha256-NNjGcC9uoe/H8UGs3PaF9f01j6UNP93kS212q9wLkL8=";
+            hash = "sha256-jQ5E5SZcnfMBwIa5xt9NJufCQF3Osvk5bBt6L4UeTZA=";
           };
         };
         uvAsset = uvAssets.${system};
@@ -131,8 +131,8 @@
 
         devShell = pkgs.mkShell {
           buildInputs = with pkgs; [
-            python314 # Bootstrap interpreter for uv-managed project Python
-            uv-latest # uv 0.11.25 pinned from upstream release binaries
+            python315 # Bootstrap interpreter for uv-managed project Python
+            uv-latest # uv 0.13.6 pinned from upstream release binaries
             ruff # Python linter and formatter
           ];
 

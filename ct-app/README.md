@@ -111,7 +111,7 @@ written to [METRICS.md](./METRICS.md).
 ## Development
 
 Requirements:
-- Python 3.14.6+
+- Python 3.15.2+
 - `uv`
 
 Setup:
