@@ -2,10 +2,10 @@
 # Uses slim base image and layer caching for faster builds and smaller image size
 
 # Stage 1: Builder - Install dependencies
-FROM python:3.15.3-slim AS builder
+FROM python:3.15.3-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS builder
 
 # Install uv package manager
-COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /bin/
 
 # Set working directory
 WORKDIR /code
@@ -49,7 +49,7 @@ RUN uv pip install --no-cache-dir ./core
 RUN uv pip install --no-cache-dir .
 
 # Stage 2: Runtime - Minimal production image
-FROM python:3.15.3-slim AS runtime
+FROM python:3.15.3-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS runtime
 
 # Add metadata labels
 LABEL maintainer="HOPR Team"
